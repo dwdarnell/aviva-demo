@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 /*
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
@@ -323,3 +324,162 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+/* ===== PASTE THIS BLOCK AT THE BOTTOM of styles/styles.css ===== */
+/* Aviva Canada demo theme - generated from the Figma frame "Driving Blogs - Desktop 1440" on 2026-12-07. Demo use only. */
+:root {
+  --background-color: #ffffff;
+  --light-color: #f5f5f2;
+  --dark-color: #5a5a5a;
+  --text-color: #1b1b1b;
+  --link-color: #1b1b1b;
+  --link-hover-color: #5a5a5a;
+  --body-font-family: 'Inter', arial, sans-serif;
+  --heading-font-family: 'Inter', arial, sans-serif;
+  --brand-primary: #ffd900;
+  --brand-ink: #1b1b1b;
+  --brand-muted: #5a5a5a;
+  --brand-surface: #f5f5f2;
+  --brand-border: #d9d9d6;
+  --brand-radius: 8px;
+}
+
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
+}
+
+main h1, main h2, main h3 { font-family: var(--heading-font-family); color: var(--brand-ink); }
+main h1 { font-size: 44px; line-height: 52px; font-weight: 700; }
+main h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
+main h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+main a:any-link { color: var(--link-color); }
+main a:hover { color: var(--link-hover-color); }
+
+/* header / nav */
+header .nav-wrapper { background-color: #ffffff; border-bottom: 1px solid var(--brand-border); }
+header nav, header nav a:any-link { color: var(--brand-ink); font-family: var(--body-font-family); }
+header nav .nav-brand a:any-link { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; text-decoration: none; }
+header nav .nav-sections a:any-link { font-weight: 600; }
+header nav .nav-tools .button-container { margin: 0 0 0 8px; }
+
+/* buttons: yellow with dark text (white text on yellow fails contrast) */
+main a.button:any-link, main button, header nav a.button:any-link {
+  background-color: var(--brand-primary);
+  color: var(--brand-ink);
+  border: 2px solid var(--brand-primary);
+  border-radius: var(--brand-radius);
+  font-family: var(--body-font-family);
+  font-weight: 600;
+}
+main a.button:hover, main a.button:focus, main button:hover, header nav a.button:hover {
+  background-color: var(--brand-ink);
+  border-color: var(--brand-ink);
+  color: #ffffff;
+}
+main a.button.secondary, header nav a.button.secondary {
+  background-color: transparent;
+  color: var(--brand-ink);
+  border: 2px solid var(--brand-ink);
+}
+main a.button.secondary:hover, header nav a.button.secondary:hover { background-color: var(--brand-ink); color: #ffffff; }
+
+/* page intro: heading with yellow accent bar */
+main .section.page-intro h1 { margin-bottom: 16px; }
+main .section.page-intro h1::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 8px;
+  margin-top: 16px;
+  background-color: var(--brand-primary);
+  border-radius: 4px;
+}
+main .section.page-intro p { color: var(--brand-muted); font-size: 18px; }
+
+/* article cards */
+main .cards > ul { gap: 32px; }
+main .cards > ul > li {
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius);
+  overflow: hidden;
+  background: #ffffff;
+}
+main .cards .cards-card-image img { aspect-ratio: 16 / 9; object-fit: cover; }
+main .cards .cards-card-body { margin: 16px 24px 24px; }
+main .cards .cards-card-body > p:first-child { color: var(--brand-muted); font-size: 14px; margin: 0 0 8px; }
+main .cards .cards-card-body h3 { margin: 0 0 16px; color: var(--brand-ink); }
+main .cards .cards-card-body .button-container { margin: 0; }
+main .cards .cards-card-body a.button:any-link {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--brand-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--brand-primary);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 4px;
+}
+main .cards .cards-card-body a.button:hover { color: var(--brand-muted); background: none; }
+
+/* pagination + list buttons */
+main .section.pagination { text-align: center; }
+main .section.pagination p:first-child a:any-link {
+  display: inline-block;
+  min-width: 40px;
+  padding: 8px 12px;
+  margin: 0 4px;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius);
+  text-decoration: none;
+  font-weight: 600;
+}
+main .section.pagination p:first-child a:hover { background-color: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-ink); }
+main .section.pagination .button-container { display: inline-block; margin: 24px 8px 0; }
+
+/* light sections (Make a claim / Call us) */
+main .section.highlight { background-color: var(--light-color); }
+main .section.highlight .columns > div > div {
+  background: #ffffff;
+  border-radius: var(--brand-radius);
+  padding: 32px;
+}
+main .section.highlight .columns p strong { font-size: 24px; line-height: 32px; }
+
+/* FAQ */
+main .section.faq h3 {
+  position: relative;
+  margin: 0;
+  padding: 24px 48px 24px 0;
+  border-bottom: 1px solid var(--brand-border);
+}
+main .section.faq h3::after { content: '+'; position: absolute; right: 8px; top: 20px; font-size: 28px; font-weight: 400; }
+main .section.faq h3 + p { margin: 16px 0 24px; color: var(--brand-muted); }
+
+/* quote band */
+main .section.dark { background-color: var(--brand-ink); color: #ffffff; }
+main .section.dark h2, main .section.dark h3, main .section.dark p, main .section.dark a:any-link { color: #ffffff; }
+main .section.dark h2 { font-size: 44px; line-height: 52px; }
+main .section.dark a.button:any-link { color: var(--brand-ink); }
+main .section.dark a.button:hover { background-color: #ffffff; border-color: #ffffff; color: var(--brand-ink); }
+main .section.dark a.button.secondary:any-link { background: transparent; border-color: #ffffff; color: #ffffff; }
+main .section.dark a.button.secondary:hover { background-color: #ffffff; color: var(--brand-ink); }
+main .section.quote .columns > div > div:last-child > p:nth-child(2) {
+  background: #ffffff;
+  color: var(--brand-muted);
+  border-radius: var(--brand-radius);
+  padding: 12px 16px;
+}
+
+/* footer */
+footer { background-color: var(--brand-surface); color: var(--brand-ink); font-size: 14px; }
+footer a:any-link { color: var(--brand-ink); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+footer ul { list-style: none; padding: 0; }
+footer li { margin: 0 0 8px; }
+footer .footer > div > .section:last-child,
+footer .footer > div > div:last-child { border-top: 1px solid var(--brand-border); padding-top: 16px; color: var(--brand-muted); }
