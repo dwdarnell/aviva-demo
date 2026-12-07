@@ -324,8 +324,8 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
-/* ===== PASTE THIS BLOCK AT THE BOTTOM of styles/styles.css ===== */
-/* Aviva Canada demo theme - generated from the Figma frame "Driving Blogs - Desktop 1440" on 2026-12-07. Demo use only. */
+/* ===== REPLACE the earlier Aviva theme block at the BOTTOM of styles/styles.css with this ===== */
+/* Aviva Canada demo theme v2 - from the Figma frame "Driving Blogs - Desktop 1440", 2026-12-07. Demo use only. */
 :root {
   --background-color: #ffffff;
   --light-color: #f5f5f2;
@@ -335,11 +335,12 @@ main .section.highlight {
   --link-hover-color: #5a5a5a;
   --body-font-family: 'Inter', arial, sans-serif;
   --heading-font-family: 'Inter', arial, sans-serif;
-  --brand-primary: #ffd900;
+  --brand-yellow: #ffd900;
   --brand-ink: #1b1b1b;
   --brand-muted: #5a5a5a;
   --brand-surface: #f5f5f2;
   --brand-border: #d9d9d6;
+  --brand-inverse: #ffffff;
   --brand-radius: 8px;
 }
 
@@ -351,135 +352,165 @@ body {
   line-height: 24px;
 }
 
+/* type scale from the Figma text styles */
 main h1, main h2, main h3 { font-family: var(--heading-font-family); color: var(--brand-ink); }
 main h1 { font-size: 44px; line-height: 52px; font-weight: 700; }
-main h2 { font-size: 32px; line-height: 40px; font-weight: 700; }
+main h2 { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0 0 8px; }
 main h3 { font-size: 20px; line-height: 28px; font-weight: 600; }
+main p { font-size: 16px; line-height: 24px; }
 main a:any-link { color: var(--link-color); }
 main a:hover { color: var(--link-hover-color); }
 
 /* header / nav */
-header .nav-wrapper { background-color: #ffffff; border-bottom: 1px solid var(--brand-border); }
+header .nav-wrapper { background-color: var(--brand-inverse); border-bottom: 1px solid var(--brand-border); }
 header nav, header nav a:any-link { color: var(--brand-ink); font-family: var(--body-font-family); }
-header nav .nav-brand a:any-link { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; text-decoration: none; }
-header nav .nav-sections a:any-link { font-weight: 600; }
+header nav .nav-brand a:any-link { font-size: 28px; line-height: 36px; font-weight: 600; text-decoration: none; }
+header nav .nav-sections a:any-link { font-size: 16px; font-weight: 600; }
 header nav .nav-tools .button-container { margin: 0 0 0 8px; }
 
-/* buttons: yellow with dark text (white text on yellow fails contrast) */
+/* buttons: primary = yellow with ink text, secondary = ink outline */
 main a.button:any-link, main button, header nav a.button:any-link {
-  background-color: var(--brand-primary);
+  margin: 0;
+  padding: 8px 16px;
+  background-color: var(--brand-yellow);
   color: var(--brand-ink);
-  border: 2px solid var(--brand-primary);
+  border: 2px solid var(--brand-yellow);
   border-radius: var(--brand-radius);
   font-family: var(--body-font-family);
+  font-size: 16px;
+  line-height: 24px;
   font-weight: 600;
 }
 main a.button:hover, main a.button:focus, main button:hover, header nav a.button:hover {
   background-color: var(--brand-ink);
   border-color: var(--brand-ink);
-  color: #ffffff;
+  color: var(--brand-inverse);
 }
 main a.button.secondary, header nav a.button.secondary {
-  background-color: transparent;
+  background-color: var(--brand-inverse);
   color: var(--brand-ink);
   border: 2px solid var(--brand-ink);
 }
-main a.button.secondary:hover, header nav a.button.secondary:hover { background-color: var(--brand-ink); color: #ffffff; }
+main a.button.secondary:hover, header nav a.button.secondary:hover { background-color: var(--brand-ink); color: var(--brand-inverse); }
 
-/* page intro: heading with yellow accent bar */
+/* page intro: heading with yellow accent bar (64 x 6) */
 main .section.page-intro h1 { margin-bottom: 16px; }
 main .section.page-intro h1::after {
   content: '';
   display: block;
   width: 64px;
-  height: 8px;
+  height: 6px;
   margin-top: 16px;
-  background-color: var(--brand-primary);
-  border-radius: 4px;
+  background-color: var(--brand-yellow);
 }
-main .section.page-intro p { color: var(--brand-muted); font-size: 18px; }
+main .section.page-intro p { color: var(--brand-muted); }
 
-/* article cards */
-main .cards > ul { gap: 32px; }
-main .cards > ul > li {
+/* article cards: 3 per row on desktop, no card border */
+main .cards > ul { gap: 48px 32px; }
+@media (width >= 900px) {
+  main .cards > ul { grid-template-columns: repeat(3, 1fr); }
+}
+main .cards > ul > li { border: none; background: transparent; }
+main .cards .cards-card-image { line-height: 0; }
+main .cards .cards-card-image img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   border: 1px solid var(--brand-border);
   border-radius: var(--brand-radius);
-  overflow: hidden;
-  background: #ffffff;
 }
-main .cards .cards-card-image img { aspect-ratio: 16 / 9; object-fit: cover; }
-main .cards .cards-card-body { margin: 16px 24px 24px; }
-main .cards .cards-card-body > p:first-child { color: var(--brand-muted); font-size: 14px; margin: 0 0 8px; }
-main .cards .cards-card-body h3 { margin: 0 0 16px; color: var(--brand-ink); }
+main .cards .cards-card-body { margin: 16px 0 0; }
+main .cards .cards-card-body > p:first-child { color: var(--brand-muted); font-size: 14px; line-height: 20px; margin: 0 0 8px; }
+main .cards .cards-card-body h3 { margin: 0 0 8px; }
 main .cards .cards-card-body .button-container { margin: 0; }
 main .cards .cards-card-body a.button:any-link {
+  padding: 0;
   background: none;
   border: none;
-  padding: 0;
-  margin: 0;
   color: var(--brand-ink);
   font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--brand-primary);
-  text-decoration-thickness: 3px;
-  text-underline-offset: 4px;
 }
-main .cards .cards-card-body a.button:hover { color: var(--brand-muted); background: none; }
+main .cards .cards-card-body a.button:hover { background: none; color: var(--brand-muted); text-decoration: underline; }
 
-/* pagination + list buttons */
+/* pagination: plain numbers, current page "1" as a yellow circle */
 main .section.pagination { text-align: center; }
+main .section.pagination p:first-child { margin: 0 0 24px; }
 main .section.pagination p:first-child a:any-link {
   display: inline-block;
-  min-width: 40px;
-  padding: 8px 12px;
+  min-width: 32px;
+  height: 32px;
   margin: 0 4px;
-  border: 1px solid var(--brand-border);
-  border-radius: var(--brand-radius);
+  padding: 4px 8px;
+  border-radius: 16px;
   text-decoration: none;
-  font-weight: 600;
+  color: var(--brand-ink);
 }
-main .section.pagination p:first-child a:hover { background-color: var(--brand-primary); border-color: var(--brand-primary); color: var(--brand-ink); }
-main .section.pagination .button-container { display: inline-block; margin: 24px 8px 0; }
+main .section.pagination p:first-child a:first-child { color: var(--brand-muted); }
+main .section.pagination p:first-child a:nth-child(2) { background-color: var(--brand-yellow); font-weight: 600; }
+main .section.pagination p:first-child a:hover { background-color: var(--brand-border); }
+main .section.pagination .button-container { display: inline-block; margin: 0 6px; }
 
-/* light sections (Make a claim / Call us) */
+/* Make a claim / Call us / FAQ: three columns on a subtle surface */
 main .section.highlight { background-color: var(--light-color); }
-main .section.highlight .columns > div > div {
-  background: #ffffff;
-  border-radius: var(--brand-radius);
-  padding: 32px;
-}
-main .section.highlight .columns p strong { font-size: 24px; line-height: 32px; }
+main .section.highlight .columns > div { gap: 48px; align-items: flex-start; }
+main .section.highlight .columns > div > div { background: transparent; padding: 0; }
+main .section.highlight .columns h2 + p { margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--brand-muted); }
+main .section.highlight .columns p strong { font-size: 20px; line-height: 28px; font-weight: 600; }
+main .section.highlight .columns p { margin: 0 0 16px; color: var(--brand-muted); }
+main .section.highlight .columns p.button-container { margin: 0 0 12px; }
 
-/* FAQ */
-main .section.faq h3 {
+/* FAQ (third column) */
+main .section.highlight .columns h3 {
   position: relative;
   margin: 0;
-  padding: 24px 48px 24px 0;
+  padding: 16px 32px 16px 0;
   border-bottom: 1px solid var(--brand-border);
+  font-size: 16px;
+  line-height: 24px;
 }
-main .section.faq h3::after { content: '+'; position: absolute; right: 8px; top: 20px; font-size: 28px; font-weight: 400; }
-main .section.faq h3 + p { margin: 16px 0 24px; color: var(--brand-muted); }
+main .section.highlight .columns h3::after { content: '+'; position: absolute; right: 4px; top: 14px; font-size: 22px; font-weight: 600; }
+main .section.highlight .columns h3 + p { margin: 12px 0 16px; }
 
-/* quote band */
-main .section.dark { background-color: var(--brand-ink); color: #ffffff; }
-main .section.dark h2, main .section.dark h3, main .section.dark p, main .section.dark a:any-link { color: #ffffff; }
-main .section.dark h2 { font-size: 44px; line-height: 52px; }
-main .section.dark a.button:any-link { color: var(--brand-ink); }
-main .section.dark a.button:hover { background-color: #ffffff; border-color: #ffffff; color: var(--brand-ink); }
-main .section.dark a.button.secondary:any-link { background: transparent; border-color: #ffffff; color: #ffffff; }
-main .section.dark a.button.secondary:hover { background-color: #ffffff; color: var(--brand-ink); }
-main .section.quote .columns > div > div:last-child > p:nth-child(2) {
-  background: #ffffff;
-  color: var(--brand-muted);
+/* quote band: yellow, with a white panel on the right */
+main .section.quote { background-color: var(--brand-yellow); color: var(--brand-ink); }
+main .section.quote h2, main .section.quote p { color: var(--brand-ink); }
+main .section.quote .columns > div { gap: 48px; align-items: center; }
+main .section.quote .columns > div > div:last-child {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 24px;
+  background: var(--brand-inverse);
   border-radius: var(--brand-radius);
-  padding: 12px 16px;
 }
+main .section.quote .columns > div > div:last-child > p { margin: 0; }
+main .section.quote .columns > div > div:last-child > p:first-child,
+main .section.quote .columns > div > div:last-child > p:last-child { grid-column: 1 / -1; }
+main .section.quote .columns > div > div:last-child > p:first-child { color: var(--brand-muted); }
+main .section.quote .columns > div > div:last-child > p:first-child strong { color: var(--brand-ink); margin-right: 16px; }
+main .section.quote .columns > div > div:last-child > p:nth-child(2) {
+  padding: 8px 16px;
+  border: 1px solid var(--brand-border);
+  border-radius: var(--brand-radius);
+  color: var(--brand-muted);
+}
+main .section.quote .columns > div > div:last-child a.button.secondary:any-link {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--brand-ink);
+}
+main .section.quote .columns > div > div:last-child a.button.secondary:hover { background: none; color: var(--brand-muted); text-decoration: underline; }
 
-/* footer */
-footer { background-color: var(--brand-surface); color: var(--brand-ink); font-size: 14px; }
-footer a:any-link { color: var(--brand-ink); text-decoration: none; }
-footer a:hover { text-decoration: underline; }
-footer ul { list-style: none; padding: 0; }
+/* footer: dark */
+footer { background-color: var(--brand-ink); color: var(--brand-inverse); font-size: 14px; line-height: 20px; }
+footer p, footer li { font-size: 14px; line-height: 20px; }
+footer strong { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--brand-inverse); }
+footer a:any-link { color: var(--brand-border); text-decoration: none; }
+footer a:hover { color: var(--brand-inverse); text-decoration: underline; }
+footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
 footer li { margin: 0 0 8px; }
-footer .footer > div > .section:last-child,
-footer .footer > div > div:last-child { border-top: 1px solid var(--brand-border); padding-top: 16px; color: var(--brand-muted); }
+footer .columns > div { gap: 32px; }
+footer .columns p { color: var(--brand-border); }
+footer .section { padding: 24px 0 0; }
+footer .section:last-child { margin-top: 24px; border-top: 1px solid var(--brand-muted); color: var(--brand-border); }
