@@ -450,7 +450,7 @@ main .section.pagination p:first-child a:hover { background-color: var(--brand-b
 main .section.pagination .button-container { display: inline-block; margin: 0 6px; }
 
 /* Make a claim / Call us / FAQ: three columns on a subtle surface */
-main .section.highlight { background-color: var(--light-color); }
+body main .section.highlight { margin: 0; padding: 40px 0; background-color: var(--light-color); }
 main .section.highlight .columns > div { gap: 48px; align-items: flex-start; }
 main .section.highlight .columns > div > div { background: transparent; padding: 0; }
 main .section.highlight .columns h2 + p { margin: 0 0 16px; font-size: 14px; line-height: 20px; color: var(--brand-muted); }
@@ -471,7 +471,7 @@ main .section.highlight .columns h3::after { content: '+'; position: absolute; r
 main .section.highlight .columns h3 + p { margin: 12px 0 16px; }
 
 /* quote band: yellow, with a white panel on the right */
-main .section.quote { background-color: var(--brand-yellow); color: var(--brand-ink); }
+body main .section.quote { margin: 0; padding: 40px 0; background-color: var(--brand-yellow); color: var(--brand-ink); }
 main .section.quote h2, main .section.quote p { color: var(--brand-ink); }
 main .section.quote .columns > div { gap: 48px; align-items: center; }
 main .section.quote .columns > div > div:last-child {
@@ -502,15 +502,20 @@ main .section.quote .columns > div > div:last-child a.button.secondary:any-link 
 }
 main .section.quote .columns > div > div:last-child a.button.secondary:hover { background: none; color: var(--brand-muted); text-decoration: underline; }
 
-/* footer: dark */
-footer { background-color: var(--brand-ink); color: var(--brand-inverse); font-size: 14px; line-height: 20px; }
+/* footer: black (#1b1b1b), beats the starter's grey footer rules */
+body footer,
+body footer .footer { background-color: var(--brand-ink); color: var(--brand-inverse); font-size: 14px; line-height: 20px; }
+body footer { margin: 0; }
+body footer .footer > div { max-width: 1200px; margin: 0 auto; padding: 24px 32px 0; }
+body footer .footer > div:first-child { padding-top: 56px; }
+body footer .footer > div:last-child { padding-bottom: 32px; }
 footer p, footer li { font-size: 14px; line-height: 20px; }
-footer strong { font-size: 16px; line-height: 24px; font-weight: 600; color: var(--brand-inverse); }
+footer strong { font-size: 14px; line-height: 20px; font-weight: 600; color: var(--brand-inverse); }
 footer a:any-link { color: var(--brand-border); text-decoration: none; }
 footer a:hover { color: var(--brand-inverse); text-decoration: underline; }
-footer ul { list-style: none; margin: 8px 0 0; padding: 0; }
+footer ul { list-style: none; margin: 12px 0 0; padding: 0; }
 footer li { margin: 0 0 8px; }
-footer .columns > div { gap: 32px; }
-footer .columns p { color: var(--brand-border); }
-footer .section { padding: 24px 0 0; }
-footer .section:last-child { margin-top: 24px; border-top: 1px solid var(--brand-muted); color: var(--brand-border); }
+footer p { margin: 0 0 8px; color: var(--brand-border); }
+footer .columns > div { align-items: flex-start; gap: 32px; }
+footer .columns > div > div { padding: 0; }
+body footer .footer > div:last-child { margin-top: 24px; border-top: 1px solid var(--brand-muted); color: var(--brand-border); }
